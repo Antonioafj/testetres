@@ -27,6 +27,7 @@ public class Position {
     @ManyToOne
     @JoinColumn(name = "asset_id", nullable = false)
     private Asset asset;
+
     private BigDecimal quantity;
 
 }

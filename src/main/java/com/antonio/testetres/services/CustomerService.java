@@ -28,23 +28,20 @@ public class CustomerService {
 
         Customer customerPersistido = customerRepository.save(customer);
 
-        CustomerResponseDto responseDto = new CustomerResponseDto(
+        return new CustomerResponseDto(
                 customerPersistido.getId(),
                 customerPersistido.getName()
         );
-
-        return  responseDto;
     }
 
     public CustomerResponseDto getCustomerById(Long id){
         Customer customer = customerRepository.findById(id).orElseThrow();
 
-        CustomerResponseDto responseDto = new CustomerResponseDto(
+        return new CustomerResponseDto(
                 customer.getId(),
                 customer.getName()
         );
 
-        return responseDto;
     }
 
 
@@ -69,8 +66,6 @@ public class CustomerService {
         Customer customer = customerRepository.findById(id).orElseThrow();
 
         customer.setActive(false);
-
-        customerRepository.save(customer);
 
         return "Customer Disabled";
     }
